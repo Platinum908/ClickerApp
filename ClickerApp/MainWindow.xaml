@@ -1,0 +1,42 @@
+﻿<Window x:Class="ClickerApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Кликер" Height="500" Width="600"
+        KeyDown="Window_KeyDown">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <Button Content="Добавить текущую позицию (F1)" Click="BtnAddCurrent_Click" Width="200" Margin="0,0,10,0"/>
+            <Button Content="Старт (F2)" Click="BtnStart_Click" Width="100" Margin="0,0,10,0"/>
+            <Button Content="Стоп (F3)" Click="BtnStop_Click" Width="100"/>
+        </StackPanel>
+
+        <DataGrid x:Name="DgClicks" Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False"
+                  SelectionMode="Single" SelectionUnit="FullRow" PreviewKeyDown="DgClicks_PreviewKeyDown">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="X" Binding="{Binding X, UpdateSourceTrigger=PropertyChanged}" Width="80"/>
+                <DataGridTextColumn Header="Y" Binding="{Binding Y, UpdateSourceTrigger=PropertyChanged}" Width="80"/>
+                <DataGridTextColumn Header="Задержка (мс)" Binding="{Binding DelayMs, UpdateSourceTrigger=PropertyChanged}" Width="120"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,10,0,0">
+            <TextBlock Text="Повторов очереди:" VerticalAlignment="Center"/>
+            <TextBox x:Name="TxtRepeats" Text="1" Width="60" Margin="10,0"/>
+            <TextBlock Text="Выполнено:" VerticalAlignment="Center" Margin="20,0,0,0"/>
+            <TextBlock x:Name="TxtCompleted" Text="0" FontWeight="Bold" Margin="5,0"/>
+        </StackPanel>
+
+        <StatusBar Grid.Row="3" Margin="0,10,0,0">
+            <StatusBarItem>
+                <TextBlock x:Name="StatusText" Text="Готово"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>
